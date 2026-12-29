@@ -1,0 +1,20 @@
+name: Unzip kits
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract kits
+        run: |
+          unzip -o farhan-video-editing-kits.zip
+          cp -R repo/Mac repo/Windows .
+          rm -rf repo farhan-video-editing-kits.zip .github/workflows/unzip-kits.yml
+          git config user.name "farhan-sadiq-17"
+          git config user.email "farhan-sadiq-17@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Mac and Windows video editing kits"
+          git push
